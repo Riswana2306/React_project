@@ -19,6 +19,7 @@ import ArrayObjApp from '../components/Day-08/ArrayObjApp'
 import InsertUpdateApp from '../components/Day-09/InsertUpdateApp'
 import ReactFormApp from '../components/Day-10/ReactFormApp'
 import GridApp from '../components/Day-11/GridApp'
+import Filetask from '../components/Day-12/Filetask'
 
 const AppRoutes = () => {
   return (
@@ -124,6 +125,15 @@ const AppRoutes = () => {
           element={
             <DirectOutputPage title="Day-11">
               <GridApp />
+            </DirectOutputPage>
+          }
+        />
+
+         <Route
+          path="day-12"
+          element={
+            <DirectOutputPage title="Day-12">
+              <Filetask/>
             </DirectOutputPage>
           }
         />

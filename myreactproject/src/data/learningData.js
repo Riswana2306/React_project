@@ -239,6 +239,24 @@ export const learningDays = [
         description: 'Fixed draft form from Day-11 displaying submitted records in a grid.',
       },
     ],
+  },{
+    id: 'day-12',
+    label: 'DAY-12',
+    navLabel: 'Day-11',
+    title: 'Form Grid Practice',
+    description: 'Multi-input form adding entries into a responsive card grid (runtime bugs fixed).',
+    path: '/day-12',
+    isPrimaryNine: false,
+    programs: [
+      {
+        id: 'grid-form',
+        code: 'Program 01',
+        name: 'Form to Grid Entries',
+        source: 'Day11/grid/src/App.jsx',
+        path: '/day-12/',
+        description: 'Fixed draft form from Day-11 displaying submitted records in a grid.',
+      },
+    ],
   },
 ]
 
