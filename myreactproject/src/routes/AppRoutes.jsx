@@ -159,7 +159,7 @@ const AppRoutes = () => {
          <Route
           path="day-15"
           element={
-            <DirectOutputPage title="Day-12">
+            <DirectOutputPage title="Day-15">
               <Useeffect/>
             </DirectOutputPage>
           }
