@@ -252,13 +252,42 @@ export const learningDays = [
         id: 'grid-form',
         code: 'Program 01',
         name: 'Form to Grid Entries',
-        source: 'Day11/grid/src/App.jsx',
+        source: 'Day12/grid/src/App.jsx',
         path: '/day-12/',
         description: 'Fixed draft form from Day-11 displaying submitted records in a grid.',
       },
     ],
   },
+
+
+
+ {
+    id: 'day-13',
+    label: 'DAY-13',
+    navLabel: 'Day-13',
+    title: 'Form Grid Practice',
+    description: 'Multi-input form adding entries into a responsive card grid (runtime bugs fixed).',
+    path: '/day-13',
+    isPrimaryNine: false,
+    programs: [
+      {
+        id: 'grid-form',
+        code: 'Program 01',
+        name: 'Form to Grid Entries',
+        source: 'Day13/Reactfromhandling.jsx',
+        path: '/day-11/grid-form',
+        description: 'Fixed draft form from Day-11 displaying submitted records in a grid.',
+      },
+    ],
+  },
 ]
+
+
+
+
+
+
+
 
 export const primaryDays = learningDays.filter((d) => d.isPrimaryNine)
 export const extraDays = learningDays.filter((d) => !d.isPrimaryNine)

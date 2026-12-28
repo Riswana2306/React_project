@@ -1,8 +1,15 @@
 import { useState } from "react"
 const Useeffect =()=>{
-const [timer,setTimer]=useState()
+const [timer,setTimer]=useState(0)
 
 const click =()=>{
+    setInterval(()=>{
+
+
+
+        setTimer((p)=>p+1)
+    },1000)
+    
 
 
 
