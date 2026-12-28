@@ -20,6 +20,7 @@ import InsertUpdateApp from '../components/Day-09/InsertUpdateApp'
 import ReactFormApp from '../components/Day-10/ReactFormApp'
 import GridApp from '../components/Day-11/GridApp'
 import Filetask from '../components/Day-12/Filetask'
+import Useeffect from '../components/Day-15/Useeffect'
 
 const AppRoutes = () => {
   return (
@@ -137,6 +138,34 @@ const AppRoutes = () => {
             </DirectOutputPage>
           }
         />
+
+
+         <Route
+          path="day-13"
+          element={
+            <DirectOutputPage title="Day-12">
+              <Filetask/>
+            </DirectOutputPage>
+          }
+        />
+         <Route
+          path="day-14"
+          element={
+            <DirectOutputPage title="Day-12">
+              <Filetask/>
+            </DirectOutputPage>
+          }
+        />
+         <Route
+          path="day-15"
+          element={
+            <DirectOutputPage title="Day-12">
+              <Useeffect/>
+            </DirectOutputPage>
+          }
+        />
+
+
 
         <Route path="*" element={<NotFound />} />
       </Route>
