@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useTheme } from '../context/useTheme'
+import { useTheme } from '../layout/ThemeContext'
 
 const NotFound = () => {
   const { isDark } = useTheme()
