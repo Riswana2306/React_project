@@ -1,4 +1,4 @@
-// Synthesized Weather, Tsunami & Chocolate Rain Sound Engine (Heavy / Punchy Edition)
+// Synthesized Weather, Tsunami, Chocolate, Money & Books Sound Engine
 // Uses Web Audio API + DynamicsCompressor for louder, richer sound without distortion.
 
 let audioCtx = null
@@ -56,6 +56,49 @@ export function playThunder() {
   src.stop(now + 3.1)
 }
 
+// Massive crashing ocean roar for the 2-minute full-screen tsunami wave
+export function playTsunamiCrash() {
+  const ctx = getCtx()
+  if (!ctx) return
+  const now = ctx.currentTime
+
+  const src = ctx.createBufferSource()
+  src.buffer = createNoiseBuffer(ctx, 4.8)
+
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.frequency.setValueAtTime(180, now)
+  filter.frequency.exponentialRampToValueAtTime(1600, now + 1.6)
+  filter.frequency.exponentialRampToValueAtTime(160, now + 4.6)
+  filter.Q.setValueAtTime(1.4, now)
+
+  const sub = ctx.createOscillator()
+  sub.type = 'sine'
+  sub.frequency.setValueAtTime(68, now)
+  sub.frequency.exponentialRampToValueAtTime(32, now + 4.4)
+
+  const subGain = ctx.createGain()
+  subGain.gain.setValueAtTime(0.001, now)
+  subGain.gain.exponentialRampToValueAtTime(0.42, now + 1.4)
+  subGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.6)
+
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.001, now)
+  gain.gain.exponentialRampToValueAtTime(0.85, now + 1.55)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.7)
+
+  src.connect(filter)
+  filter.connect(gain)
+  sub.connect(subGain)
+  subGain.connect(ctx.destination)
+  gain.connect(ctx.destination)
+
+  src.start(now)
+  sub.start(now)
+  src.stop(now + 4.75)
+  sub.stop(now + 4.75)
+}
+
 function playBirdChirp(ctx, dest) {
   const now = ctx.currentTime
   const osc = ctx.createOscillator()
@@ -95,6 +138,55 @@ function playCandyPop(ctx, dest) {
   gain.connect(dest)
   osc.start(now)
   osc.stop(now + 0.22)
+}
+
+function playCoinClink(ctx, dest) {
+  const now = ctx.currentTime
+  const notes = [1567.98, 2093.0, 2349.32, 2637.02]
+  const base = notes[Math.floor(Math.random() * notes.length)]
+
+  const osc1 = ctx.createOscillator()
+  const osc2 = ctx.createOscillator()
+  const gain = ctx.createGain()
+
+  osc1.type = 'sine'
+  osc2.type = 'triangle'
+  osc1.frequency.setValueAtTime(base, now)
+  osc2.frequency.setValueAtTime(base * 1.5, now + 0.04)
+
+  gain.gain.setValueAtTime(0.001, now)
+  gain.gain.exponentialRampToValueAtTime(0.22, now + 0.015)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32)
+
+  osc1.connect(gain)
+  osc2.connect(gain)
+  gain.connect(dest)
+  osc1.start(now)
+  osc2.start(now + 0.04)
+  osc1.stop(now + 0.34)
+  osc2.stop(now + 0.34)
+}
+
+function playPageFlip(ctx, dest) {
+  const now = ctx.currentTime
+  const src = ctx.createBufferSource()
+  src.buffer = createNoiseBuffer(ctx, 0.28)
+
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.setValueAtTime(1400 + Math.random() * 800, now)
+  filter.Q.setValueAtTime(1.8, now)
+
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.001, now)
+  gain.gain.exponentialRampToValueAtTime(0.28, now + 0.04)
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22)
+
+  src.connect(filter)
+  filter.connect(gain)
+  gain.connect(dest)
+  src.start(now)
+  src.stop(now + 0.25)
 }
 
 export function stopWeatherSound() {
@@ -273,7 +365,6 @@ export function startWeatherSound(mode) {
       ocean.disconnect()
     })
   } else if (mode === 'choco') {
-    // Soft wrapper patter + playful popping candy notes
     const patter = ctx.createBufferSource()
     patter.buffer = createNoiseBuffer(ctx, 2.5)
     patter.loop = true
@@ -301,6 +392,65 @@ export function startWeatherSound(mode) {
     disposers.push(() => {
       patter.stop()
       patter.disconnect()
+    })
+  } else if (mode === 'money') {
+    const rustle = ctx.createBufferSource()
+    rustle.buffer = createNoiseBuffer(ctx, 2.5)
+    rustle.loop = true
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.setValueAtTime(1900, now)
+    filter.Q.setValueAtTime(0.9, now)
+
+    const rGain = ctx.createGain()
+    rGain.gain.setValueAtTime(0.12, now)
+
+    rustle.connect(filter)
+    filter.connect(rGain)
+    rGain.connect(master)
+    rustle.start(now)
+
+    master.gain.exponentialRampToValueAtTime(0.72, now + 0.25)
+
+    playCoinClink(ctx, master)
+    const coinTimer = setInterval(() => {
+      playCoinClink(ctx, master)
+    }, 420)
+    intervals.push(coinTimer)
+
+    disposers.push(() => {
+      rustle.stop()
+      rustle.disconnect()
+    })
+  } else if (mode === 'books') {
+    const breeze = ctx.createBufferSource()
+    breeze.buffer = createNoiseBuffer(ctx, 2.5)
+    breeze.loop = true
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.setValueAtTime(480, now)
+
+    const bGain = ctx.createGain()
+    bGain.gain.setValueAtTime(0.14, now)
+
+    breeze.connect(filter)
+    filter.connect(bGain)
+    bGain.connect(master)
+    breeze.start(now)
+
+    master.gain.exponentialRampToValueAtTime(0.68, now + 0.3)
+
+    playPageFlip(ctx, master)
+    const flipTimer = setInterval(() => {
+      playPageFlip(ctx, master)
+    }, 650)
+    intervals.push(flipTimer)
+
+    disposers.push(() => {
+      breeze.stop()
+      breeze.disconnect()
     })
   }
 

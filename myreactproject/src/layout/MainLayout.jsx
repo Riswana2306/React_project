@@ -47,6 +47,20 @@ const SEASONS = [
     activeDark: 'from-purple-600/50 to-amber-700/50 border-amber-300/60 text-amber-100 shadow-purple-500/40',
     activeLight: 'from-purple-100 to-amber-100 border-purple-400 text-purple-950 shadow-purple-200/80',
   },
+  {
+    id: 'money',
+    icon: '💵',
+    label: 'Money',
+    activeDark: 'from-emerald-600/50 to-amber-600/45 border-emerald-300/60 text-emerald-100 shadow-emerald-500/40',
+    activeLight: 'from-emerald-100 to-amber-100 border-emerald-500 text-emerald-950 shadow-emerald-200/80',
+  },
+  {
+    id: 'books',
+    icon: '📚',
+    label: 'Books',
+    activeDark: 'from-indigo-600/50 to-amber-600/45 border-indigo-300/60 text-indigo-100 shadow-indigo-500/40',
+    activeLight: 'from-indigo-100 to-amber-100 border-indigo-400 text-indigo-950 shadow-indigo-200/80',
+  },
 ]
 
 function getPageBg(weather, isDark) {
@@ -60,6 +74,10 @@ function getPageBg(weather, isDark) {
         return 'bg-gradient-to-br from-slate-950 via-teal-950 to-cyan-950 text-slate-100'
       case 'choco':
         return 'bg-gradient-to-br from-purple-950 via-stone-900 to-amber-950 text-slate-100'
+      case 'money':
+        return 'bg-gradient-to-br from-emerald-950 via-slate-900 to-amber-950 text-slate-100'
+      case 'books':
+        return 'bg-gradient-to-br from-indigo-950 via-slate-900 to-amber-950/80 text-slate-100'
       case 'rain':
         return 'bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-slate-100'
       default:
@@ -76,6 +94,10 @@ function getPageBg(weather, isDark) {
       return 'bg-gradient-to-br from-cyan-100 via-teal-50 to-sky-200 text-slate-900'
     case 'choco':
       return 'bg-gradient-to-br from-purple-100 via-amber-50 to-rose-100 text-slate-900'
+    case 'money':
+      return 'bg-gradient-to-br from-emerald-100 via-lime-50 to-amber-100 text-slate-900'
+    case 'books':
+      return 'bg-gradient-to-br from-indigo-100 via-amber-50 to-sky-100 text-slate-900'
     case 'rain':
       return 'bg-gradient-to-br from-slate-200 via-sky-100 to-blue-100 text-slate-900'
     default:

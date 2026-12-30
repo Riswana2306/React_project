@@ -13,7 +13,7 @@ export function ThemeProvider({ children }) {
     }
   })
 
-  // Weather modes: 'winter' | 'rain' | 'storm' | 'sunny' | 'tsunami' | 'off'
+  // Weather modes: 'winter' | 'rain' | 'storm' | 'sunny' | 'tsunami' | 'choco' | 'money' | 'books' | 'off'
   const [weather, setWeatherState] = useState(() => {
     try {
       return localStorage.getItem('rl-weather') || 'winter'
@@ -25,6 +25,7 @@ export function ThemeProvider({ children }) {
   // Start audio muted by default (browser autoplay policy); starts cleanly on user click
   const [weatherSoundOn, setWeatherSoundOn] = useState(false)
   const [bikeSoundOn, setBikeSoundOn] = useState(false)
+  const [bikeSprintId, setBikeSprintId] = useState(0)
 
   useEffect(() => {
     try {
@@ -85,6 +86,7 @@ export function ThemeProvider({ children }) {
       if (next) {
         startBikeEngine()
         playBikeRev()
+        setBikeSprintId((n) => n + 1)
       } else {
         stopBikeEngine()
       }
@@ -95,6 +97,7 @@ export function ThemeProvider({ children }) {
   const triggerRev = (forcePlay = false) => {
     if (bikeSoundOn || forcePlay) {
       playBikeRev()
+      setBikeSprintId((n) => n + 1)
     }
   }
 
@@ -111,6 +114,7 @@ export function ThemeProvider({ children }) {
         toggleWeatherSound,
         bikeSoundOn,
         toggleBikeSound,
+        bikeSprintId,
         triggerRev,
       }}
     >

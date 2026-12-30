@@ -19,7 +19,7 @@ import Day12 from './days/Day12'
 import Day13 from './days/Day13'
 import Day14 from './days/Day14'
 import Day15 from './days/Day15'
-import Day16 from  './days/Day16'
+import Day16 from './days/Day16'
 
 export const daysList = [
   { path: 'day-01', label: 'DAY-01', title: 'React Fundamentals', component: Day01 },

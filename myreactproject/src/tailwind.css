@@ -12,12 +12,18 @@
   --animate-wave-scroll-slow: wave-scroll 14s linear infinite;
   --animate-wave-scroll-fast: wave-scroll 8s linear infinite;
   --animate-tsunami-surge: tsunami-surge 6s ease-in-out infinite;
+  --animate-tsunami-mega: tsunami-mega 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-tsunami-splash: tsunami-splash 4.8s ease-out forwards;
+  --animate-money-fall: money-fall linear infinite;
+  --animate-book-fall: book-fall linear infinite;
   --animate-shine: shine 1.1s ease-in-out;
   --animate-float-slow: float-slow 12s ease-in-out infinite;
   --animate-float-delayed: float-delayed 15s ease-in-out infinite;
   --animate-bike-ride: bike-ride 11s linear infinite;
-  --animate-bike-ride-fast: bike-ride 4.2s linear infinite;
-  --animate-bike-bounce: bike-bounce 0.32s ease-in-out infinite;
+  --animate-bike-ride-fast: bike-ride 1.85s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+  --animate-bike-ride-sprint: bike-ride 1.8s cubic-bezier(0.35, 0.05, 0.25, 1) 1 forwards;
+  --animate-bike-bounce: bike-bounce 0.16s ease-in-out infinite;
+  --animate-exhaust-puff: exhaust-puff 0.42s ease-out infinite;
   --animate-snow-spray: snow-spray 0.65s ease-out infinite;
 
   @keyframes snowfall {
@@ -43,6 +49,41 @@
     88% { opacity: 0.85; }
     100% {
       transform: translate3d(24px, 112vh, 0) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes money-fall {
+    0% {
+      transform: translate3d(0, -14vh, 0) rotate(0deg) rotateY(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 1; }
+    35% {
+      transform: translate3d(-32px, 32vh, 0) rotate(90deg) rotateY(160deg);
+    }
+    68% {
+      transform: translate3d(36px, 72vh, 0) rotate(220deg) rotateY(320deg);
+    }
+    92% { opacity: 0.95; }
+    100% {
+      transform: translate3d(-16px, 114vh, 0) rotate(360deg) rotateY(540deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes book-fall {
+    0% {
+      transform: translate3d(0, -16vh, 0) rotate(-18deg);
+      opacity: 0;
+    }
+    10% { opacity: 1; }
+    45% {
+      transform: translate3d(26px, 46vh, 0) rotate(140deg);
+    }
+    90% { opacity: 0.95; }
+    100% {
+      transform: translate3d(-22px, 116vh, 0) rotate(310deg);
       opacity: 0;
     }
   }
@@ -109,6 +150,44 @@
     50% { transform: translateY(-18px); }
   }
 
+  @keyframes tsunami-mega {
+    0% {
+      transform: translateY(105%);
+      opacity: 0.92;
+    }
+    28% {
+      transform: translateY(18%);
+      opacity: 0.96;
+    }
+    48% {
+      transform: translateY(-8%);
+      opacity: 0.98;
+    }
+    66% {
+      transform: translateY(12%);
+      opacity: 0.92;
+    }
+    100% {
+      transform: translateY(108%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes tsunami-splash {
+    0%, 18% {
+      opacity: 0;
+      transform: scaleY(0.4);
+    }
+    42%, 56% {
+      opacity: 0.95;
+      transform: scaleY(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(1.25);
+    }
+  }
+
   @keyframes shine {
     0% { transform: translateX(-140%) skewX(-20deg); }
     100% { transform: translateX(260%) skewX(-20deg); }
@@ -125,13 +204,24 @@
   }
 
   @keyframes bike-ride {
-    0% { transform: translateX(-140px); }
-    100% { transform: translateX(calc(100vw + 140px)); }
+    0% { transform: translateX(-180px); }
+    100% { transform: translateX(calc(100vw + 180px)); }
   }
 
   @keyframes bike-bounce {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-2px); }
+    50% { transform: translateY(-2.5px); }
+  }
+
+  @keyframes exhaust-puff {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.7);
+      opacity: 0.85;
+    }
+    100% {
+      transform: translate3d(-34px, -12px, 0) scale(2.1);
+      opacity: 0;
+    }
   }
 
   @keyframes snow-spray {
